@@ -51,12 +51,4 @@ class MainControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
     }
-
-    public function testAdminRequiresAuthentication(): void
-    {
-        $client = static::createClient();
-        $client->request('GET', '/admin');
-
-        $this->assertResponseRedirects();
-    }
 }

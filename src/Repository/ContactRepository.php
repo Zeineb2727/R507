@@ -5,7 +5,6 @@ namespace App\Repository;
 use App\Entity\Contact;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<Contact>
@@ -26,10 +25,11 @@ class ContactRepository extends ServiceEntityRepository
 
         $qb = $this->createQueryBuilder('c');
 
-        if ($status !== 'all')
+        if ('all' !== $status) {
             $qb
                 ->andWhere('c.status = :status')
                 ->setParameter('status', $status);
+        }
 
         return $qb
             ->andWhere(
@@ -38,7 +38,7 @@ class ContactRepository extends ServiceEntityRepository
                     $qb->expr()->like('c.name', ':search'),
                 ),
             )
-            ->setParameter('search', '%' . $search . '%')
+            ->setParameter('search', '%'.$search.'%')
             ->setFirstResult($offset)
             ->setMaxResults($limit)
             ->getQuery()
@@ -50,10 +50,11 @@ class ContactRepository extends ServiceEntityRepository
     {
         $qb = $this->createQueryBuilder('c');
 
-        if ($status !== 'all')
+        if ('all' !== $status) {
             $qb
                 ->andWhere('c.status = :status')
                 ->setParameter('status', $status);
+        }
 
         return $qb
             ->select($qb->expr()->count('c.id'))
@@ -63,7 +64,7 @@ class ContactRepository extends ServiceEntityRepository
                     $qb->expr()->like('c.name', ':search'),
                 ),
             )
-            ->setParameter('search', '%' . $search . '%')
+            ->setParameter('search', '%'.$search.'%')
             ->getQuery()
             ->getSingleScalarResult()
         ;

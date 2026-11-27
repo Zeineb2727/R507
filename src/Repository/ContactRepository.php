@@ -5,7 +5,7 @@ namespace App\Repository;
 use App\Entity\Contact;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use function Doctrine\ORM\QueryBuilder;
+use Doctrine\ORM\QueryBuilder;
 
 /**
  * @extends ServiceEntityRepository<Contact>
@@ -38,12 +38,12 @@ class ContactRepository extends ServiceEntityRepository
                     $qb->expr()->like('c.name', ':search'),
                 ),
             )
-            ->setParameter('search', '%'.$search.'%')
+            ->setParameter('search', '%' . $search . '%')
             ->setFirstResult($offset)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult()
-            ;
+        ;
     }
 
     public function countBySearch(string $status, ?string $search = ''): int
@@ -63,9 +63,9 @@ class ContactRepository extends ServiceEntityRepository
                     $qb->expr()->like('c.name', ':search'),
                 ),
             )
-            ->setParameter('search', '%'.$search.'%')
+            ->setParameter('search', '%' . $search . '%')
             ->getQuery()
             ->getSingleScalarResult()
-            ;
+        ;
     }
 }

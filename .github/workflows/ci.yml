@@ -54,6 +54,13 @@ jobs:
       - name: PHP CS Fixer
         run: vendor/bin/php-cs-fixer fix --dry-run --diff
 
-      - name: Security Check
+      - name: Install Symfony CLI
         run: |
-          composer audit
+          curl -sS https://get.symfony.com/cli/installer | bash
+          echo "$HOME/.symfony5/bin" >> $GITHUB_PATH
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Check Symfony security
+        run: symfony check:security

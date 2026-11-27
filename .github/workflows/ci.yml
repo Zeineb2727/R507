@@ -47,3 +47,13 @@ jobs:
 
       - name: Run tests with coverage
         run: php bin/phpunit --coverage-text --coverage-clover=coverage.xml
+      
+      - name: PHPStan Static Analysis
+        run: vendor/bin/phpstan analyse
+
+      - name: PHP CS Fixer
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+
+      - name: Security Check
+        run: |
+          symfony check:security
